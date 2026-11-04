@@ -1,10 +1,23 @@
 export const projects = [
   {
+    slug: "paneherd",
+    title: "Paneherd",
+    description:
+      "VS Code and Cursor extension that runs coding agents side by side in a grid: Claude Code, Codex, Copilot, Gemini and more. One permission inbox, a file conflict guard and an end-to-end encrypted phone remote.",
+    image: "/images/projects/paneherd.gif",
+    technologies: ["TypeScript", "VS Code Extension API", "Node.js", "Cloudflare Workers"],
+    liveUrl: "https://paneherd.com",
+    githubUrl: "https://github.com/erenxcolakx/paneherd",
+    year: "2026",
+    featured: true,
+    placeholder: "🧩",
+  },
+  {
     slug: "trakya-rezonans",
     title: "Trakya Rezonans Management Panel",
     description:
       "Centralized management panel for dietitian and client operations: scheduling, task assignment, payments reconciliation and Google Calendar integration.",
-    image: "/images/projects/trakya-rezonans.png",
+    image: "/images/projects/trakyarezonans.png",
     technologies: ["React", "Node.js", "Supabase", "Tailwind CSS", "Google Calendar API"],
     liveUrl: "#",
     githubUrl: "#",

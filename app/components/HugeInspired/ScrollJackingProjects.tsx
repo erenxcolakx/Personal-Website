@@ -48,6 +48,22 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: 0,
+    title: "Paneherd",
+    category: "Developer Tool",
+    description: "Run every AI coding agent side by side in VS Code",
+    longDescription:
+      "VS Code and Cursor extension that opens Claude Code, Codex, Copilot, Gemini and other coding agents as terminal panes in one grid. Claude Code sessions report live status, share one permission inbox and a file conflict guard, and can be answered from an end-to-end encrypted phone remote.",
+    image: "/images/projects/paneherd.gif",
+    technologies: ["TypeScript", "VS Code Extension API", "Node.js", "Cloudflare Workers"],
+    liveUrl: "https://paneherd.com",
+    githubUrl: "https://github.com/erenxcolakx/paneherd",
+    color: "from-amber-400 to-orange-600",
+    year: "2026",
+    isInteractive: false,
+    fallbackMessage: "VS Code extension; open paneherd.com to see it in action.",
+  },
+  {
     id: 1,
     title: "DeepSport",
     category: "Marketing Site",
