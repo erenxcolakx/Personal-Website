@@ -20,6 +20,7 @@ const navItems = [
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hideForModal, setHideForModal] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
 
@@ -33,9 +34,17 @@ export function Navigation() {
     return () => window.removeEventListener("projectModalChange", handler as EventListener);
   }, []);
 
+  // Give the bar a background once content scrolls under it, so links never sit on top of text
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <motion.nav
-      className={`fixed top-0 w-full z-50 bg-transparent transition-opacity duration-300 ${hideForModal ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      className={`fixed top-0 w-full z-50 transition-[opacity,background-color,border-color] duration-300 border-b ${scrolled ? "bg-white/80 dark:bg-black/70 backdrop-blur-md border-black/5 dark:border-white/10" : "bg-transparent border-transparent"} ${hideForModal ? "pointer-events-none opacity-0" : "opacity-100"}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}

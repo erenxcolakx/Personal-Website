@@ -156,7 +156,7 @@ export function Services() {
                   <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/40 to-transparent opacity-0 group-hover:opacity-60 mix-blend-overlay transition" />
                 </div>
                 <h3
-                  className="relative text-xl font-semibold mb-4 tracking-tight flex items-center gap-2"
+                  className="relative text-xl font-semibold mb-4 tracking-tight flex items-center gap-2 text-gray-900 dark:text-white"
                   role="heading"
                   aria-level={3}
                 >

@@ -16,7 +16,7 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-  theme: "light",
+  theme: "dark",
   setTheme: () => null,
 };
 
@@ -24,7 +24,7 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 function ThemeProviderComponent({
   children,
-  defaultTheme = "light",
+  defaultTheme = "dark",
   storageKey = "portfolio-theme",
   ...props
 }: ThemeProviderProps) {

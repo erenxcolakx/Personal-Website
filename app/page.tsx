@@ -33,7 +33,7 @@ const FeaturedProjects = dynamic(
 
 export default function Home() {
   return (
-    <main className="relative flex flex-col gap-0 bg-black text-white overflow-hidden">
+    <div className="relative flex flex-col gap-0 bg-black text-white overflow-hidden">
       <FlowBackground className="z-0" />
       <div className="relative z-10">
         <Hero />
@@ -41,6 +41,6 @@ export default function Home() {
         <Services />
         <FeaturedProjects />
       </div>
-    </main>
+    </div>
   );
 }

@@ -136,9 +136,18 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint so pages do not flash light, then dark. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('portfolio-theme')==='light'){var r=document.documentElement;r.classList.remove('dark');r.classList.add('light');r.setAttribute('data-theme','light')}}catch(e){}",
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <ThemeProvider defaultTheme="light" storageKey="portfolio-theme">
+        <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
           {ENABLE_INTERACTIVE_GRID && <InteractiveGrid />}
           <ScrollProgress />
           <Navigation />
