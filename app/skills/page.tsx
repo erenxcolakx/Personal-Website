@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { Skills } from "../components/Skills";
 
 export const metadata: Metadata = {
-  title: "Skills - Eren Çolak",
+  title: "Skills",
   description:
-    "Explore the comprehensive toolkit of technologies and skills including React, Next.js, Python, Java, Docker, and more.",
+    "Eren Çolak's skills: React, Next.js, TypeScript, Node.js, Spring Boot, PostgreSQL, Python, Docker and data analysis.",
+  alternates: { canonical: "/skills" },
   openGraph: {
-    title: "Skills - Eren Çolak",
+    title: "Skills | Eren Çolak",
     description:
-      "Explore the comprehensive toolkit of technologies and skills including React, Next.js, Python, Java, Docker, and more.",
+      "Eren Çolak's skills: React, Next.js, TypeScript, Node.js, Spring Boot, PostgreSQL, Python, Docker and data analysis.",
+    url: "/skills",
+    images: [OG_IMAGE],
   },
 };
 

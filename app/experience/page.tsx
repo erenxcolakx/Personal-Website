@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { Experience } from "../components/Experience";
 
 export const metadata: Metadata = {
-  title: "Experience - Eren Çolak",
+  title: "Experience",
   description:
-    "Professional experience and career journey in software development, internships, and educational background.",
+    "Eren Çolak's work and education: front-end intern at Hepsiburada, freelance full stack work for Trakya Rezonans, DeepSport, and Marmara University.",
+  alternates: { canonical: "/experience" },
   openGraph: {
-    title: "Experience - Eren Çolak",
+    title: "Experience | Eren Çolak",
     description:
-      "Professional experience and career journey in software development, internships, and educational background.",
+      "Eren Çolak's work and education: front-end intern at Hepsiburada, freelance full stack work for Trakya Rezonans, DeepSport, and Marmara University.",
+    url: "/experience",
+    images: [OG_IMAGE],
   },
 };
 

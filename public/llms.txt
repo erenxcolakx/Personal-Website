@@ -1,0 +1,23 @@
+# Eren Çolak
+
+> Full stack developer in Istanbul, Turkey. Builds web platforms with React, Next.js, Node.js and Spring Boot. Makes Paneherd, a free and open-source (MIT) VS Code and Cursor extension that runs AI coding agents side by side.
+
+Studies at Marmara University. Front-end intern at Hepsiburada (since October 2025), freelance full stack developer for Trakya Rezonans and part-time front-end developer at DeepSport Athletic.
+
+## Pages
+
+- [About](https://www.erenncolak.com/about): background, quick facts and selected experience
+- [Projects](https://www.erenncolak.com/projects): all projects with links and tech stack
+- [Experience](https://www.erenncolak.com/experience): work and education
+- [Skills](https://www.erenncolak.com/skills): languages, frameworks and tools
+- [Contact](https://www.erenncolak.com/contact): email, LinkedIn, GitHub
+
+## Main project
+
+- [Paneherd](https://paneherd.com): run Claude Code, Codex, Copilot, Gemini and other coding agents as terminal panes in one grid in VS Code or Cursor. Live status for Claude Code, one permission inbox for Claude Code and Codex, an end-to-end encrypted phone remote. Free and open source: https://github.com/erenxcolakx/paneherd
+
+## Contact
+
+- Email: erenncolak@hotmail.com
+- GitHub: https://github.com/erenxcolakx
+- LinkedIn: https://www.linkedin.com/in/erenncolak

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { Contact } from "../components/Contact";
 
 export const metadata: Metadata = {
-  title: "Contact - Eren Çolak",
-  description:
-    "Get in touch with Eren Çolak for collaboration opportunities, project inquiries, or professional connections.",
+  title: "Contact",
+  description: "Contact Eren Çolak, full stack developer in Istanbul: email, LinkedIn and GitHub.",
+  alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact - Eren Çolak",
+    title: "Contact | Eren Çolak",
     description:
-      "Get in touch with Eren Çolak for collaboration opportunities, project inquiries, or professional connections.",
+      "Contact Eren Çolak, full stack developer in Istanbul: email, LinkedIn and GitHub.",
+    url: "/contact",
+    images: [OG_IMAGE],
   },
 };
 

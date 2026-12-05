@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { Projects } from "../components/Projects";
 
 export const metadata: Metadata = {
-  title: "Projects - Eren Çolak",
+  title: "Projects",
   description:
-    "Discover featured projects including Hiversion, HitnessLab, DeepSport, and other innovative web applications.",
+    "Projects by Eren Çolak: Paneherd (free, open-source VS Code extension for AI coding agents), Trakya Rezonans panel, Hiversion, HitnessLab, DeepSport and more.",
+  alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Projects - Eren Çolak",
+    title: "Projects | Eren Çolak",
     description:
-      "Discover featured projects including Hiversion, HitnessLab, DeepSport, and other innovative web applications.",
+      "Projects by Eren Çolak: Paneherd (free, open-source VS Code extension for AI coding agents), Trakya Rezonans panel, Hiversion, HitnessLab, DeepSport and more.",
+    url: "/projects",
+    images: [OG_IMAGE],
   },
 };
 

@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import "./globals.css";
+import { OG_IMAGE, PERSON, SITE_URL } from "@/lib/site";
+import { projects } from "./projects/data/projects";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { InteractiveGrid } from "./components/HugeInspired/InteractiveGrid";
 import { Navigation } from "./components/Navigation";
@@ -24,20 +27,17 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: {
-    default: "Eren Çolak - Full Stack Developer",
+    default: "Eren Çolak – Full Stack Developer in Istanbul",
     template: "%s | Eren Çolak",
   },
-  description:
-    "Personal portfolio showcasing full-stack development, software engineering, and innovative projects.",
-  keywords:
-    "developer, portfolio, react, nextjs, javascript, full-stack, eren colak, software engineer, web developer",
-  authors: [{ name: "Eren Çolak" }],
-  creator: "Eren Çolak",
-  metadataBase: new URL("https://erencolak.com"),
+  description: PERSON.description,
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "https://erencolak.com",
+    canonical: "/",
   },
   icons: {
     icon: [
@@ -46,31 +46,22 @@ export const metadata = {
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-    other: [{ rel: "manifest", url: "/site.webmanifest" }],
   },
+  manifest: "/site.webmanifest",
   openGraph: {
-    title: "Eren Çolak - Full Stack Developer",
-    description:
-      "Personal portfolio showcasing full-stack development, software engineering, and innovative projects.",
-    type: "website",
+    title: "Eren Çolak – Full Stack Developer in Istanbul",
+    description: PERSON.description,
+    type: "profile",
     locale: "en_US",
-    url: "https://erencolak.com",
-    siteName: "Eren Çolak Portfolio",
-    images: [
-      {
-        url: "/og.svg",
-        width: 1200,
-        height: 630,
-        alt: "Eren Çolak Portfolio Cover",
-      },
-    ],
+    url: "/",
+    siteName: "Eren Çolak",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eren Çolak - Full Stack Developer",
-    description:
-      "Personal portfolio showcasing full-stack development, software engineering, and innovative projects.",
-    images: ["/og.svg"],
+    title: "Eren Çolak – Full Stack Developer in Istanbul",
+    description: PERSON.description,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -85,6 +76,64 @@ export const metadata = {
   },
 };
 
+// Person + WebSite for every page; the projects with a public link are listed as the person's work.
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: PERSON.name,
+      url: SITE_URL,
+      image: `${SITE_URL}${PERSON.image}`,
+      email: `mailto:${PERSON.email}`,
+      jobTitle: PERSON.jobTitle,
+      description: PERSON.description,
+      address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Marmara University" },
+      knowsAbout: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Spring Boot",
+        "PostgreSQL",
+        "Python",
+        "VS Code extensions",
+        "AI coding agents",
+      ],
+      sameAs: [PERSON.github, PERSON.linkedin],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: PERSON.name,
+      publisher: { "@id": `${SITE_URL}/#person` },
+      inLanguage: "en",
+    },
+    ...projects
+      .filter((p) => p.liveUrl.startsWith("http"))
+      .map((p) => ({
+        "@type": p.slug === "paneherd" ? "SoftwareApplication" : "CreativeWork",
+        name: p.title,
+        description: p.description,
+        url: p.liveUrl,
+        ...(p.githubUrl.startsWith("http") ? { codeRepository: p.githubUrl } : {}),
+        ...(p.slug === "paneherd"
+          ? {
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "Windows, macOS, Linux",
+              license: "https://opensource.org/licenses/MIT",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            }
+          : {}),
+        dateCreated: p.year,
+        creator: { "@id": `${SITE_URL}/#person` },
+      })),
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -96,33 +145,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Structured Data JSON-LD */}
           <script
             type="application/ld+json"
-            // Using dangerouslySetInnerHTML since Next metadata JSON-LD helper not used here yet
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@graph": [
-                  {
-                    "@type": "Person",
-                    "@id": "https://erencolak.com/#person",
-                    name: "Eren Çolak",
-                    url: "https://erencolak.com",
-                    image: "https://erencolak.com/favicon.png",
-                    jobTitle: "Full Stack Developer",
-                    sameAs: [
-                      "https://github.com/erenxcolakx",
-                      "https://www.linkedin.com/in/erenncolak",
-                    ],
-                  },
-                  {
-                    "@type": "WebSite",
-                    "@id": "https://erencolak.com/#website",
-                    url: "https://erencolak.com",
-                    name: "Eren Çolak Portfolio",
-                    publisher: { "@id": "https://erencolak.com/#person" },
-                    inLanguage: "en",
-                  },
-                ],
-              }),
+              __html: JSON.stringify(siteJsonLd),
             }}
           />
           <main className="min-h-screen relative z-10">{children}</main>

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { About } from "../components/About";
 
 export const metadata: Metadata = {
-  title: "About - Eren Çolak",
+  title: "About",
   description:
-    "Learn more about Eren Çolak, a passionate full-stack developer and software engineer from Istanbul, Turkey.",
+    "Eren Çolak is a full stack developer in Istanbul and a Marmara University student. React, Next.js, Node.js and Spring Boot; front-end intern at Hepsiburada.",
+  alternates: { canonical: "/about" },
   openGraph: {
-    title: "About - Eren Çolak",
+    title: "About | Eren Çolak",
     description:
-      "Learn more about Eren Çolak, a passionate full-stack developer and software engineer from Istanbul, Turkey.",
+      "Eren Çolak is a full stack developer in Istanbul and a Marmara University student. React, Next.js, Node.js and Spring Boot; front-end intern at Hepsiburada.",
+    url: "/about",
+    images: [OG_IMAGE],
   },
 };
 
