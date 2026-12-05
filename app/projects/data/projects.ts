@@ -3,7 +3,7 @@ export const projects = [
     slug: "paneherd",
     title: "Paneherd",
     description:
-      "VS Code and Cursor extension that runs coding agents side by side in a grid: Claude Code, Codex, Copilot, Gemini and more. One permission inbox, a file conflict guard and an end-to-end encrypted phone remote.",
+      "Free and open-source (MIT) VS Code and Cursor extension that runs coding agents side by side in a grid: Claude Code, Codex, Copilot, Gemini and more. One permission inbox for Claude Code and Codex, and an end-to-end encrypted phone remote.",
     image: "/images/projects/paneherd.gif",
     technologies: ["TypeScript", "VS Code Extension API", "Node.js", "Cloudflare Workers"],
     liveUrl: "https://paneherd.com",

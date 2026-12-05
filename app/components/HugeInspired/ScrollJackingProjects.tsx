@@ -53,7 +53,7 @@ const projects: Project[] = [
     category: "Developer Tool",
     description: "Run every AI coding agent side by side in VS Code",
     longDescription:
-      "VS Code and Cursor extension that opens Claude Code, Codex, Copilot, Gemini and other coding agents as terminal panes in one grid. Claude Code sessions report live status, share one permission inbox and a file conflict guard, and can be answered from an end-to-end encrypted phone remote.",
+      "Free and open-source (MIT) VS Code and Cursor extension that opens Claude Code, Codex, Copilot, Gemini and other coding agents as terminal panes in one grid. Claude Code sessions report live status, Claude Code and Codex permission prompts land in one inbox, and you can answer them from an end-to-end encrypted phone remote.",
     image: "/images/projects/paneherd.gif",
     technologies: ["TypeScript", "VS Code Extension API", "Node.js", "Cloudflare Workers"],
     liveUrl: "https://paneherd.com",
